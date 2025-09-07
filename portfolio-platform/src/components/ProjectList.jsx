@@ -1,6 +1,6 @@
 const FALLBACK_IMAGE = "https://picsum.photos/seed/fallback/180";
 
-export default function ProjectList({ projects }) {
+export default function ProjectList({ projects, onRemove }) {
   if (projects.length === 0) {
     return <p className="empty">No projects found.</p>;
   }
@@ -20,11 +20,21 @@ export default function ProjectList({ projects }) {
             loading="lazy"
             onError={useFallbackImage}
           />
-          <div>
-            <h3 className="item-title">{project.title}</h3>
+          <div className="item-main">
+           <h3 className="item-title">{project.title}</h3>
             <p className="item-desc">{project.description}</p>
-          </div>
+            </div>
+             <button
+                 type="button"
+                className="btn-remove"
+                onClick={() => onRemove(project.id)}
+                aria-label={`Remove ${project.title}`}
+                 title="Remove project"
+             >
+                Remove
+              </button>
         </li>
+        
       ))}
     </ul>
   );

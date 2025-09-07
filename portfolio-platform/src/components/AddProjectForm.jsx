@@ -13,7 +13,7 @@ export default function AddProjectForm({ onAdd }) {
 
     onAdd({
       title,
-      description: descriptionInput.trim() || "No description provided.",
+      description: descriptionInput.trim() || "Couldn't think of anything. I suck.",
       imageUrl: imageUrlInput.trim(),
     });
 
